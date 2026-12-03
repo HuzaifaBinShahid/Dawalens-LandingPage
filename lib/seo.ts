@@ -5,7 +5,7 @@ export const SITE = {
   tagline: "Know what you're taking.",
   description:
     "Scan any medicine packaging to get dosage, interactions, contraindications, and pregnancy safety — bilingual English and Urdu.",
-  url: "https://dawalens.app",
+  url: "https://dawalens-landing-page.vercel.app",
   locale: "en_US",
   twitter: "@dawalens",
 };

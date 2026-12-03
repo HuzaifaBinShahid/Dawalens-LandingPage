@@ -1,7 +1,7 @@
 "use client";
 
 import { NastaliqMark } from "@/components/visual/NastaliqMark";
-import { Mail, Github } from "lucide-react";
+import Link from "next/link";
 
 /**
  * The old QR / Expo beta CTA lived here and was replaced by the new
@@ -36,46 +36,45 @@ export function SiteFooter() {
             <NastaliqMark text="دوا" className="opacity-70" />
           </div>
           <p className="mt-4 text-sm max-w-[46ch] leading-[1.65]">
-            A pharmacy-first scanner for the world&rsquo;s most bilingual households. Built in
-            South Asia. Open to clinicians, pharmacists, and caregivers everywhere.
+            Point your phone at a medicine pack and read what it is for, in English or Urdu.
           </p>
         </div>
 
-        {/* Single compact link column — only the anchors that actually exist on the page,
-            plus the two contact routes worth surfacing. */}
         <nav
           aria-label="Footer"
           className="md:col-span-4 md:col-start-9 text-[11px] tracking-[0.22em] uppercase"
         >
-          <div className="text-[color:var(--color-paper)]/40 mb-4">Elsewhere</div>
+          <div className="text-[color:var(--color-paper)]/40 mb-4">Links</div>
           <ul className="grid grid-cols-2 gap-x-6 gap-y-3">
             <li>
-              <a href="#showcase" className="hover:text-[color:var(--color-paper)] transition-colors">
+              <Link href="/#showcase" className="hover:text-[color:var(--color-paper)] transition-colors">
                 Inside the app
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#waitlist" className="hover:text-[color:var(--color-paper)] transition-colors">
+              <Link href="/#waitlist" className="hover:text-[color:var(--color-paper)] transition-colors">
                 Waitlist
-              </a>
+              </Link>
             </li>
             <li>
-              <a
-                href="mailto:hello@dawalens.app"
-                className="inline-flex items-center gap-2 hover:text-[color:var(--color-paper)] transition-colors"
-              >
-                <Mail size={12} strokeWidth={1.6} />
-                Email
-              </a>
+              <Link href="/privacy" className="hover:text-[color:var(--color-paper)] transition-colors">
+                Privacy
+              </Link>
             </li>
             <li>
-              <a
-                href="#"
-                className="inline-flex items-center gap-2 hover:text-[color:var(--color-paper)] transition-colors"
-              >
-                <Github size={12} strokeWidth={1.6} />
-                Github
-              </a>
+              <Link href="/terms" className="hover:text-[color:var(--color-paper)] transition-colors">
+                Terms
+              </Link>
+            </li>
+            <li>
+              <Link href="/delete-account" className="hover:text-[color:var(--color-paper)] transition-colors">
+                Delete account
+              </Link>
+            </li>
+            <li>
+              <Link href="/support" className="hover:text-[color:var(--color-paper)] transition-colors">
+                Contact
+              </Link>
             </li>
           </ul>
         </nav>

@@ -25,7 +25,7 @@ export function Nav() {
       </ul>
 
       <a
-        href="#waitlist"
+        href="/#waitlist"
         className="text-[12px] tracking-[0.18em] uppercase border border-[color:var(--color-primary)]/40 text-[color:var(--color-primary)] px-4 py-2 hover:bg-[color:var(--color-primary)] hover:text-[color:var(--color-paper)] hover:border-[color:var(--color-primary)] transition-colors"
       >
         Join waitlist
