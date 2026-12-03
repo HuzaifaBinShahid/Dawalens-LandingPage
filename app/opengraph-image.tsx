@@ -49,7 +49,7 @@ export default async function OGImage() {
 
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 16, letterSpacing: 3, textTransform: "uppercase", opacity: 0.5 }}>
           <span>Beta 2026</span>
-          <span>dawalens.app</span>
+          <span>dawalens-landing-page.vercel.app</span>
         </div>
       </div>
     ),
