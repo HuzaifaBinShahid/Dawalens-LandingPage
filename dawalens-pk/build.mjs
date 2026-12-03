@@ -192,6 +192,18 @@ page("terms", docs.EN_TERMS);
 page("delete-account", docs.EN_DELETE, deleteForm);
 page("support", docs.EN_CONTACT);
 
+/* ---------- other addresses people type or stores ask for ---------- */
+
+// Netlify reads site/_redirects. Status 200 shows the page and keeps the address as typed.
+const ALIASES = {
+  privacy: ["privacy-policy"],
+  terms: ["terms-of-service", "terms-and-conditions"],
+  "delete-account": ["account-deletion", "delete-my-account"],
+  support: ["contact"],
+};
+const rules = Object.entries(ALIASES).flatMap(([id, names]) => names.map((n) => `/${n}  /${id}/index.html  200`));
+fs.writeFileSync(path.join(site, "_redirects"), rules.join("\n") + "\n");
+
 fs.writeFileSync(path.join(site, "pages.css"), baseCss + fs.readFileSync(path.join(here, "src", "pages.css"), "utf8"));
 fs.copyFileSync(path.join(here, "src", "pages.js"), path.join(site, "pages.js"));
 console.log(`Built four pages into ${path.relative(root, site)}/ with contact ${EMAIL}`);

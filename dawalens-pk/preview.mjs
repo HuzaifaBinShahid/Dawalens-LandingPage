@@ -8,8 +8,14 @@ const site = path.join(path.dirname(fileURLToPath(import.meta.url)), "site");
 const port = Number(process.env.PORT) || 3002;
 const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript" };
 
+// The same extra addresses Netlify serves from site/_redirects.
+const aliases = new Map(
+  fs.readFileSync(path.join(site, "_redirects"), "utf8").trim().split("\n").map((line) => line.split(/\s+/)),
+);
+
 http.createServer((req, res) => {
-  const url = decodeURIComponent(req.url.split("?")[0]);
+  let url = decodeURIComponent(req.url.split("?")[0]);
+  url = aliases.get(url.replace(/\/$/, "")) || url;
   let file = path.join(site, path.normalize(url));
   if (!file.startsWith(site)) return res.writeHead(403).end();
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) {

@@ -5,6 +5,7 @@ The live site at https://dawalens.pk, hosted on Netlify (project `gilded-nougat-
 - `site/` is exactly what gets uploaded. Preview it with `node dawalens-pk/preview.mjs`.
 - `site/index.html` is the home page, saved from the live site on 3 December 2026.
 - The four help pages are generated. Edit `../lib/policies.ts`, `../lib/contact.ts` or `src/`, then run `node dawalens-pk/build.mjs`.
+- Extra addresses such as `/privacy-policy` are listed in `ALIASES` in `build.mjs`, which writes `site/_redirects`.
 
 ## Publish
 In Netlify open the project, go to **Deploys**, and drag the whole `site` folder onto the upload area.
