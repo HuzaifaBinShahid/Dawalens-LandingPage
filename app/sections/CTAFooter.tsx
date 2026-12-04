@@ -76,6 +76,11 @@ export function SiteFooter() {
                 Contact
               </Link>
             </li>
+            <li>
+              <a href="https://dawalens.pk" className="hover:text-[color:var(--color-paper)] transition-colors">
+                dawalens.pk
+              </a>
+            </li>
           </ul>
         </nav>
       </div>
